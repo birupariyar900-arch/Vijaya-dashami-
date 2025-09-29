@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Vijaya Dashain!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Setup & Dark Neon Theme */
+        :root {
+            --bg-gradient-start: #1a0033;
+            --bg-gradient-end: #000029;
+            --neon-magenta: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-gold: #ffd700;
+            --neon-green: #39ff14;
+            --text-light: #f0f0f0;
+            --shadow-color-1: #ff00ff;
+            --shadow-color-2: #00ffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden; /* No scrolling */
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- Initial Landing Screen --- */
+        #landing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 100;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ffea00, #ff00ff);
+            background-size: 400% 400%;
+            animation: rainbowGradient 10s ease infinite;
+            transition: opacity 1.5s ease-out;
+            padding: 20px;
+        }
+
+        .landing-text {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+            animation: zoomInOut 4s ease-in-out infinite;
+        }
+
+        .reveal-button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background-color: transparent;
+            border: 2px solid white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--neon-cyan), 0 0 30px var(--neon-cyan) inset;
+        }
+
+        .reveal-button:hover {
+            background-color: white;
+            color: black;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px var(--neon-magenta), 0 0 40px var(--neon-magenta) inset;
+        }
+
+        @keyframes rainbowGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes zoomInOut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* --- Main Celebration Page --- */
+        #celebration-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            opacity: 0; visibility: hidden; transition: opacity 1.5s ease-in, visibility 1.5s;
+            padding: 15px; overflow-y: auto; overflow-x: hidden;
+        }
+
+        #celebration-page.visible { opacity: 1; visibility: visible; }
+        
+        .main-container { width: 100%; max-width: 600px; text-align: center; animation: fadeIn 2s ease-in-out; padding-top: 15px; padding-bottom: 100px; }
+
+        /* --- Header Text --- */
+        .header-text-container {
+            position: relative; margin-bottom: -15px; padding: 10px;
+            background: linear-gradient(90deg, #ff00c1, #00fff2); background-size: 200% 200%;
+            border-radius: 15px; animation: backgroundPan 5s linear infinite;
+        }
+        
+        .header-text {
+            font-size: clamp(2rem, 9vw, 3.5rem); font-weight: bold; color: #fff; text-transform: uppercase;
+            animation: discoLights 3s linear infinite, blinkLight 1.5s infinite;
+        }
+        
+        @keyframes backgroundPan { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+        @keyframes discoLights { 0% { text-shadow: 0 0 10px #fff, 0 0 20px var(--neon-magenta), 0 0 30px var(--neon-magenta); } 50% { text-shadow: 0 0 10px #fff, 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan); } 100% { text-shadow: 0 0 10px #fff, 0 0 20px var(--neon-magenta), 0 0 30px var(--neon-magenta); } }
+        @keyframes blinkLight { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+        
+        /* --- Dashain GIF --- */
+        .dashain-gif {
+            width: 100%; max-width: 450px; height: auto; border-radius: 20px;
+            margin: 10px auto 0 auto; position: relative; z-index: 5;
+            animation: pulse 3s infinite ease-in-out; filter: drop-shadow(0 0 25px var(--shadow-color-1));
+        }
+
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+        
+        /* --- Greeting Message --- */
+        .greeting-container {
+            padding: 15px; margin-top: 20px; background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px; border: 1px solid var(--neon-gold); box-shadow: 0 0 20px var(--neon-gold);
+        }
+
+        #greeting-message { font-size: clamp(1.1rem, 4vw, 1.5rem); word-wrap: break-word; }
+        #name-display { font-weight: 700; animation: colorChangeGlow 4s linear infinite, gentleZoom 5s ease-in-out infinite, blinkLight 2s infinite; }
+        @keyframes colorChangeGlow { 0% { color: var(--neon-magenta); text-shadow: 0 0 15px var(--neon-magenta); } 25% { color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); } 50% { color: var(--neon-gold); text-shadow: 0 0 15px var(--neon-gold); } 75% { color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); } 100% { color: var(--neon-magenta); text-shadow: 0 0 15px var(--neon-magenta); } }
+        @keyframes gentleZoom { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+
+        /* --- Input & Buttons Section --- */
+        .controls-container { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; width: 100%; }
+        .input-field {
+            width: 100%; padding: 12px; background-color: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-cyan); border-radius: 10px; color: var(--text-light);
+            font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-field:focus { outline: none; border-color: var(--neon-magenta); box-shadow: 0 0 15px var(--neon-magenta); }
+        .button-group { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .action-button {
+            padding: 12px 15px; border-radius: 10px; font-size: 1rem; font-weight: 600;
+            cursor: pointer; text-decoration: none; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; flex-grow: 1; min-width: 150px;
+        }
+        .gift-button { background: linear-gradient(45deg, #ff4e50, #f9d423); color: #1a0033; border: none; box-shadow: 0 0 15px #f9d423; animation: bounce 2s infinite, pulseGlow 2s infinite; }
+        .gift-button:hover { transform: scale(1.05); box-shadow: 0 0 25px #ff4e50; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 60% { transform: translateY(-4px); } }
+        @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 15px #f9d423; } 50% { box-shadow: 0 0 25px #ff4e50; } }
+        .whatsapp-button { background-color: #25D366; color: white; border: none; box-shadow: 0 0 15px #25D366; }
+        .action-button svg { width: 24px; height: 24px; }
+        .whatsapp-button:hover { background-color: #128C7E; box-shadow: 0 0 25px #25D366; transform: scale(1.05); }
+        .messenger-button { background: linear-gradient(45deg, #006aff, #00c6ff); color: white; border: none; box-shadow: 0 0 15px #00c6ff; }
+        .messenger-button:hover { box-shadow: 0 0 25px #006aff; transform: scale(1.05); }
+
+        /* --- Ad Container Styles --- */
+        .bottom-ad-container { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(0,0,0,0.5); padding: 5px 0; z-index: 20; display: flex; justify-content: center; align-items: center;}
+
+        /* --- Continuous Celebration Effects --- */
+        .celebration-effects { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .particle { position: absolute; will-change: transform; background-size: contain; background-repeat: no-repeat; }
+        .flower { font-size: 2rem; animation: fall linear forwards; }
+        .balloon { width: 40px; height: 50px; border-radius: 50%; animation: drift 10s linear forwards; opacity: 0.8; filter: blur(1px); }
+        .confetti { width: 10px; height: 10px; position: absolute; opacity: 0; animation: burst 1.5s ease-out forwards; }
+        
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: 0; } }
+        @keyframes drift { from { transform: translateY(105vh) translateX(0); } to { transform: translateY(-10vh) translateX(var(--drift-x, 20px)); opacity: 0; } }
+        @keyframes burst { 0% { transform: translate(0, 0) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--x-end), var(--y-end)) rotate(720deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop src="dashain.mp3"></audio>
+
+    <div id="landing-screen">
+        <h1 class="landing-text">Special Vijaya Dashain message waiting for you</h1>
+        <button id="reveal-btn" class="reveal-button">Click to Reveal</button>
+    </div>
+
+    <div id="celebration-page">
+        <div id="celebration-effects" class="celebration-effects"></div>
+        <div class="main-container">
+            <div class="header-text-container"> <h1 class="header-text">Happy Vijaya Dashami</h1> </div>
+            <img src="dashain.gif" alt="Happy Dashain" class="dashain-gif">
+            <div class="greeting-container">
+                <p id="greeting-message">
+                    <span id="name-display">Someone</span> ki taraf se: 
+                    <span id="message-display">hajur lai Vijaya dashami ko dherai dherai suvakamana</span>
+                </p>
+            </div>
+            <div class="controls-container">
+                <input type="text" id="name-input" class="input-field" placeholder="Enter your name">
+                <textarea id="message-input" class="input-field" placeholder="Type your message" rows="2"></textarea>
+                <div class="button-group">
+                    <a href="YOUR_AFFILIATE_LINK" target="_blank" id="gift-btn" class="action-button gift-button"> 🎁 Special Dashain Gifts 🎁 👉 </a>
+                    <button id="whatsapp-share" class="action-button whatsapp-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#fff" d="M34.3 33.5c-.3 0-.7-.1-1-.2-1.3-.6-6.4-3.1-7.4-3.5-.4-.1-.7.1-1 .6s-2.4 2.8-3 3.3c-.5.5-1.1.6-1.6.3-2.1-1.1-4.7-2.7-6.8-5.6-1.6-2.2-2.7-4.2-3-5.2-.2-.7 0-1.1.3-1.5.3-.3.6-.8 1-1.2.3-.3.5-.5.7-.8.2-.3.1-.6 0-.9-.6-1.3-2.7-6.5-3.1-7.3-.4-.8-1-1-1.6-.9h-1.4c-.6 0-1.3.3-1.8.8-1.1 1.2-1.8 2.7-1.8 4.3 0 3.3 1.3 6.3 3.6 9.1 3.5 4.5 7.6 7.4 12.3 8.7 1.4.4 2.8.5 4.1.5 2.5 0 4.7-1 5.9-2.3.9-1 1.2-2.2 1-3.4-.1-.9-.5-1.5-1-2z"/><path fill="#40c351" d="M41.8 6.2C37.4 1.9 31.4 0 24 0 10.8 0 0 10.8 0 24c0 4.2 1.1 8.3 3.2 11.9L0 48l12.3-3.2c3.5 1.9 7.6 3 11.7 3 13.2 0 24-10.8 24-24 0-7.4-2.9-14.4-8.2-19.8zM24 44.1c-3.8 0-7.4-1-10.6-2.9l-7.5 2 2-7.3c-2.1-3.3-3.3-7.2-3.3-11.2C4.6 13.2 13.4 4.5 24 4.5c5.1 0 10 2 13.8 5.7 3.7 3.7 5.7 8.7 5.7 13.8-1.42109e-14 10.5-8.6 19.1-19.1 19.1z"/></svg>
+                        WhatsApp
+                    </button>
+                    <button id="messenger-share" class="action-button messenger-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs><linearGradient id="a" x1="6.833" x2="41.32" y1="41.018" y2="6.531" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0062ff"/><stop offset="1" stop-color="#19afff"/></linearGradient><linearGradient id="b" x1="27.085" x2="36.54" y1="36.643" y2="27.188" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#32b1ff"/><stop offset="1" stop-color="#52c5ff"/></linearGradient></defs><path fill="url(#a)" d="M24 4A20 20 0 1 0 24 44A20 20 0 1 0 24 4Z"/><path fill="#fff" d="m14.28 20.32 8.44-5.27c.42-.26.89.27.6.68l-4.5 7.21c-.2.33-.02.78.36.82l6.15.54c.4.04.57.54.26.82l-8.44 5.27c-.42.26-.89-.27-.6-.68l4.5-7.21c.2-.33-.02-.78-.36-.82l-6.15-.54c-.4-.04-.57-.54-.26-.82z"/><path fill="url(#b)" d="m35.19 33.27-5.55-5.55-4.88 4.11a20 20 0 0 0 13.51-13.51l-4.11 4.88 5.55 5.55a.5.5 0 0 1-.52.82z"/></svg>
+                        Messenger
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-ad-container">
+            <!-- Banner Ad Script -->
+            <script type="text/javascript">
+                atOptions = { 'key' : '562c448df7e5b9291b80f0458baa73fc', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="//www.highperformanceformat.com/562c448df7e5b9291b80f0458baa73fc/invoke.js"></script>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const revealBtn = document.getElementById('reveal-btn');
+            const landingScreen = document.getElementById('landing-screen');
+            const celebrationPage = document.getElementById('celebration-page');
+            const bgMusic = document.getElementById('bg-music');
+            
+            const nameInput = document.getElementById('name-input');
+            const messageInput = document.getElementById('message-input');
+            const nameDisplay = document.getElementById('name-display');
+            const messageDisplay = document.getElementById('message-display');
+            const whatsappShareBtn = document.getElementById('whatsapp-share');
+            const messengerShareBtn = document.getElementById('messenger-share');
+            const giftBtn = document.getElementById('gift-btn');
+            const dashainGif = document.querySelector('.dashain-gif'); // Select the GIF element
+
+            let audioContext, analyser, source;
+            
+            // --- ADVERTISEMENT CONTROL ---
+            let timedAdHasRun = false;
+            let isReturningFromShare = false; // Flag to check if returning from a share action
+            
+            // Ad 1: Timed and Gift Ad
+            function runTimedOrGiftAd() {
+                console.log("Running pop-up ad (timed/gift/gif click)...");
+                const adScript = document.createElement('script');
+                adScript.type = 'text/javascript';
+                adScript.src = '//pl27298701.revenuecpmgate.com/7a/7c/22/7a7c2282eb89336eeb38681fcd4ea753.js';
+                const oldScript = document.querySelector('script[src*="7a7c2282eb89336eeb38681fcd4ea753"]');
+                if (oldScript) oldScript.remove(); // Remove existing to ensure a fresh run if intended
+                document.body.appendChild(adScript);
+            }
+
+            // Ad 2: Share Ad
+            function runShareAd() {
+                console.log("Running pop-up ad (share)...");
+                const adScript2 = document.createElement('script');
+                adScript2.type = 'text/javascript';
+                adScript2.src = '//pl27298727.revenuecpmgate.com/1b/a6/5f/1ba65fea565829c11fbba6157c5be637.js';
+                const oldScript2 = document.querySelector('script[src*="1ba65fea565829c11fbba6157c5be637"]');
+                if (oldScript2) oldScript2.remove(); // Remove existing to ensure a fresh run if intended
+                document.body.appendChild(adScript2);
+            }
+            // --- END ADVERTISEMENT CONTROL ---
+
+            // --- 1. Initial Setup: URL Parameters ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialName = urlParams.get('name') || 'Someone';
+            const initialMessage = urlParams.get('msg') || 'hajur lai Vijaya dashami ko dherai dherai suvakamana';
+
+            nameDisplay.textContent = initialName;
+            messageDisplay.textContent = initialMessage;
+            nameInput.value = initialName;
+            messageInput.value = initialMessage;
+
+            // --- 2. Reveal Logic ---
+            revealBtn.addEventListener('click', () => {
+                if (!audioContext) {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    analyser = audioContext.createAnalyser();
+                    source = audioContext.createMediaElementSource(bgMusic);
+                    source.connect(analyser);
+                    analyser.connect(audioContext.destination);
+                    analyser.fftSize = 64;
+                }
+
+                bgMusic.play().catch(e => console.error("Audio play failed:", e));
+
+                landingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    landingScreen.style.display = 'none';
+                    celebrationPage.classList.add('visible');
+                    startCelebrationEffects();
+                    
+                    // Timed Ad: 7 सेकंड बाद, सिर्फ एक बार
+                    // Ensure this only runs if timedAdHasRun is false
+                    if (!timedAdHasRun) {
+                        setTimeout(() => {
+                            console.log("7 second timer finished. Running timed ad.");
+                            runTimedOrGiftAd(); // This function will be called.
+                            timedAdHasRun = true;
+                        }, 7000);
+                    }
+                }, 1500);
+            });
+
+            // --- 3. Dynamic Greeting Update ---
+            nameInput.addEventListener('input', () => { nameDisplay.textContent = nameInput.value || 'Someone'; });
+            messageInput.addEventListener('input', () => { messageDisplay.textContent = messageInput.value || 'hajur lai Vijaya dashami ko dherai dherai suvakamana'; });
+
+            // --- 4. Share Logic & Gift Button Logic ---
+            function getShareUrl() {
+                const currentName = encodeURIComponent(nameInput.value);
+                const currentMessage = encodeURIComponent(messageInput.value);
+                // Ensure the GIF is also included in the shareable content if needed, though typically URLs point to the page itself.
+                // The page itself will load the GIF.
+                return `${window.location.origin}${window.location.pathname}?name=${currentName}&msg=${currentMessage}`;
+            }
+
+            whatsappShareBtn.addEventListener('click', () => {
+                isReturningFromShare = true; // Flag set for visibility change
+                const pageUrl = getShareUrl();
+                // To include the GIF in the share, you might need to adjust the message or rely on platforms parsing rich previews.
+                // The current setup shares the link, and the link itself shows the GIF.
+                const whatsappMessage = encodeURIComponent(`${nameInput.value} ko dekhi : ${messageInput.value}\n\nCheck out this cool greeting: ${pageUrl}`);
+                const whatsappUrl = `https://wa.me/?text=${whatsappMessage}`;
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            messengerShareBtn.addEventListener('click', () => {
+                isReturningFromShare = true; // Flag set for visibility change
+                const pageUrl = encodeURIComponent(getShareUrl());
+                // Messenger share link will open the page, showing the GIF.
+                const messengerUrl = `fb-messenger://share/?link=${pageUrl}`;
+                window.location.href = messengerUrl;
+            });
+            
+            // Modified gift button to run the ad
+            giftBtn.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default link behavior if href is still "YOUR_AFFILIATE_LINK"
+                runTimedOrGiftAd(); // Run the ad when "Special Dashain Gifts" is clicked
+                // If you still want to navigate to the affiliate link, you can do it after a delay
+                // setTimeout(() => { window.open(e.target.href, '_blank'); }, 500); 
+            });
+
+            // Added click listener for the Dashain GIF to run the same ad
+            dashainGif.addEventListener('click', () => {
+                console.log("Dashain GIF clicked. Running pop-up ad.");
+                runTimedOrGiftAd(); // Run the ad when the GIF is clicked
+            });
+
+            // --- NEW: Ad trigger on returning to page after sharing ---
+            document.addEventListener('visibilitychange', () => {
+                // Check if the tab became visible AND if it was after a share click
+                if (document.visibilityState === 'visible' && isReturningFromShare) {
+                    console.log("Returned to page after sharing. Running share ad.");
+                    runShareAd();
+                    isReturningFromShare = false; // Reset the flag
+                }
+            });
+
+            // --- 5. Continuous Celebration Effects ---
+            const effectsContainer = document.getElementById('celebration-effects');
+            const flowers = ['🌺', '🌼', '🌼', '🌸', '🌷', '💐', '🏵️', '🌹', '🌻'];
+            const neonColors = ['#ff00ff', '#00ffff', '#ffd700', '#39ff14', '#ff5733'];
+
+            function startCelebrationEffects() {
+                setInterval(createFlower, 800);
+                setInterval(createBalloon, 2000);
+                renderFrame();
+            }
+
+            function createParticle(className, content, style) {
+                const el = document.createElement('div');
+                el.className = `particle ${className}`;
+                el.innerHTML = content;
+                Object.assign(el.style, style);
+                effectsContainer.appendChild(el);
+                setTimeout(() => el.remove(), style.animationDuration || 5000);
+                return el;
+            }
+
+            function createFlower() {
+                const duration = Math.random() * 5 + 8;
+                createParticle('flower', flowers[Math.floor(Math.random() * flowers.length)], {
+                    left: `${Math.random() * 100}vw`, top: '-5vh',
+                    transform: `scale(${Math.random() * 0.5 + 0.8}) translateX(${Math.random() * 40 - 20}px)`,
+                    animationDuration: `${duration}s`
+                });
+            }
+
+            function createBalloon() {
+                const size = Math.random() * 30 + 30;
+                const color = neonColors[Math.floor(Math.random() * neonColors.length)];
+                const duration = Math.random() * 8 + 10;
+                const balloon = createParticle('balloon', '', {
+                    left: `${Math.random() * 100}vw`, width: `${size}px`, height: `${size * 1.2}px`,
+                    background: color, boxShadow: `0 0 15px ${color}, 0 0 25px ${color} inset`,
+                    animationDuration: `${duration}s`
+                });
+                balloon.style.setProperty('--drift-x', `${Math.random() * 100 - 50}px`);
+            }
+            
+            function createConfettiBurst(x, y) {
+                for (let i = 0; i < 10; i++) {
+                    const particle = createParticle('confetti', '', {
+                        left: `${x}px`, top: `${y}px`,
+                        background: neonColors[Math.floor(Math.random() * neonColors.length)],
+                        animationDuration: '1.5s',
+                    });
+                    particle.style.setProperty('--x-end', `${(Math.random() - 0.5) * 300}px`);
+                    particle.style.setProperty('--y-end', `${(Math.random() - 0.5) * 300}px`);
+                }
+            }
+            
+            // --- 6. Music Reactive Logic ---
+            function renderFrame() {
+                requestAnimationFrame(renderFrame);
+                if (!analyser) return;
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                analyser.getByteFrequencyData(dataArray);
+                const bass = (dataArray[0] + dataArray[1] + dataArray[2]) / 3;
+                if (bass > 180 && Math.random() > 0.8) {
+                    createConfettiBurst(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.7);
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
